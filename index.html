@@ -1,0 +1,293 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.6.0/css/all.min.css">
+    <title>Job Application</title>
+    <style type="text/tailwindcss">
+      @theme {
+        --color-clifford: #da373d;
+      }
+    </style>
+  </head>
+  <body>
+       <header class="w-[80%] mx-auto">
+         <h1 class="text-3xl font-black text-blue-950">Job Application Tracker</h1>
+        <div class="grid grid-cols-3 gap-8">
+
+         <div class="bg-gray-50 p-4">
+            <p>Total</p>
+            <p id="total">8</p>
+         </div>
+
+         <div class="bg-slate-50 p-4">
+             <p>Interview</p>
+            <p id="interviewCount">0</p>
+         </div>
+
+         <div class="bg-slate-50 p-4">
+             <p>Rejected</p>
+            <p id="rejectedCount">0</p>
+         </div>
+        </div>  
+       </header>
+
+  <hr class="my-5 w-[80%] mx-auto">
+     <main class="w-[80%] mx-auto">
+    
+      <div class="mb-6">
+        <div class="flex justify-between text-gray-600">
+        <h1 class="text-2xl font-black text-blue-950 mb-3">Available Jobs</h1>
+        <h2 id="visibleCountText">8 jobs</h2> </div>
+        <button onclick="toggleStyle('all-filter-btn')" class="bg-blue-400 text-gray-50 px-5 py-2" id="all-filter-btn">All</button>
+        <button onclick="toggleStyle('interview-filter-btn')" class="bg-gray-50 px-5 py-2" id="interview-filter-btn">Interview</button>
+        <button onclick="toggleStyle('rejected-filter-btn')" class="bg-gray-50  px-5 py-2" id="rejected-filter-btn">Rejected</button>
+      </div>
+
+      <section id="empty-state" class="hidden flex flex-col items-center justify-center border border-dashed border-blue-200 rounded-2xl p-16 text-center my-6 bg-white">
+        <i class="fa-regular fa-file text-5xl text-blue-400 mb-4"></i>
+        <h3 class="text-xl font-bold text-blue-950 mb-1">No jobs available</h3>
+        <p class="text-gray-400 text-sm">Check back soon for new job opportunities</p>
+      </section>
+      <section id="filtered-section" class="hidden">
+
+      </section>
+
+     <section id="allCards" class="space-y-6">
+      <div class="card flex justify-between p-6 shadow-sm rounded-2xl">
+        <div class="space-y-5">
+
+          <div>
+            <p class="mobileFirstCrop text-1xl font-semibold text-blue-950">Mobile First Corp</p>
+            <p class="reactNativeDeveloper font-normal text-gray-400">React Native Developer</p>
+          </div>
+
+          <div>
+            <ul class="info flex gap-2 text-gray-400">
+              <li>Remote</li>
+              <li>Full-time</li>
+              <li>$130,000 - $175,000</li>
+            </ul>
+          </div>
+             <button class="status bg-gray-200 px-2 py-1 font-normal text-sm text-blue-900">NOT APPLIED</button>
+             <p class="notes text-gray-400">Build cross-platform mobile applications using React Native. Work on products used by millions of users worldwide.</p>  
+             
+             <div class="flex gap-3">
+              <button class="interview-btn text-green-400 border px-2 py-1 rounded-sm">Interview</button>
+              <button class="rejected-btn text-red-500 border px-2 py-1 rounded-sm">Rejected</button>
+             </div>
+
+        </div>
+        <div>
+          <button class="delete-btn">Delete</button>
+        </div>
+      </div>
+
+      <div class="card flex justify-between p-6 shadow-sm rounded-2xl">
+        <div class="space-y-5">
+
+          <div>
+            <p class="webflow text-1xl font-semibold text-blue-950">WebFlow Agency</p>
+            <p class="Developer font-normal text-gray-400">Web Designer & Developer</p>
+          </div>
+
+          <div>
+            <ul class="flex gap-2 text-gray-400">
+              <li>Los Angeles, CA</li>
+              <li>Part-time </li>
+              <li>$80,000 - $120,000</li>
+            </ul>
+          </div>
+             <button class="bg-gray-200 px-2 py-1 font-normal text-sm text-blue-900">NOT APPLIED</button>
+             <p class="notes text-gray-400">Create stunning web experiences for high-profile clients. Must have portfolio and experience with modern web design trends.</p>  
+             
+             <div class="flex gap-3">
+              <button class="interview-btn text-green-400 border px-2 py-1 rounded-sm">Interview</button>
+              <button class="rejected-btn text-red-500 border px-2 py-1 rounded-sm">Rejected</button>
+             </div>
+
+        </div>
+        <div>
+          <button class="delete-btn">Delete</button>
+        </div>
+      </div>
+
+      <div class="card flex justify-between p-6 shadow-sm rounded-2xl">
+        <div class="space-y-5">
+
+          <div>
+            <p class="dataviz text-1xl font-semibold text-blue-950">DataViz Solutions</p>
+            <p class="DataVisual font-normal text-gray-400">Data Visualization Specialist</p>
+          </div>
+
+          <div>
+            <ul class="flex gap-2 text-gray-400">
+              <li>Boston, MA</li>
+              <li>Full-time</li>
+              <li>$125,000 - $165,000</li>
+            </ul>
+          </div>
+             <button class="bg-gray-200 px-2 py-1 font-normal text-sm text-blue-900">NOT APPLIED</button>
+             <p class="notes text-gray-400">Transform complex data into compelling visualizations. Required skills: D3.js, React, and strong analytical thinking</p>             
+             <div class="flex gap-3">
+              <button class="interview-btn text-green-400 border px-2 py-1 rounded-sm">Interview</button>
+              <button class="rejected-btn text-red-500 border px-2 py-1 rounded-sm">Rejected</button>
+             </div>
+
+        </div>
+        <div>
+          <button class="delete-btn">Delete</button>
+        </div>
+      </div>
+
+      <div class="card flex justify-between p-6 shadow-sm rounded-2xl">
+        <div class="space-y-5">
+
+          <div>
+            <p class="cloudfirst text-1xl font-semibold text-blue-950">CloudFirst Inc</p>
+            <p class="Backend font-normal text-gray-400">Backend Developer</p>
+          </div>
+
+          <div>
+            <ul class="flex gap-2 text-gray-400">
+              <li>Seattle, WA</li>
+              <li>Full-time</li>
+              <li>$140,000 - $190,000</li>
+            </ul>
+          </div>
+             <button class="bg-gray-200 px-2 py-1 font-normal text-sm text-blue-900">NOT APPLIED</button>
+             <p class="notes text-gray-400">Design and maintain scalable backend systems using Python and AWS. Work with modern DevOps practices and cloud infrastructure.</p>  
+             
+             <div class="flex gap-3">
+              <button class="interview-btn text-green-400 border px-2 py-1 rounded-sm">Interview</button>
+              <button class="rejected-btn text-red-500 border px-2 py-1 rounded-sm">Rejected</button>
+             </div>
+
+        </div>
+        <div>
+          <button class="delete-btn">Delete</button>
+        </div>
+      </div>
+
+      <div class="card flex justify-between p-6 shadow-sm rounded-2xl">
+        <div class="space-y-5">
+
+          <div>
+            <p class="innovation text-1xl font-semibold text-blue-950">Innovation Labs</p>
+            <p class="ui/ux font-normal text-gray-400">UI/UX Engineer</p>
+          </div>
+
+          <div>
+            <ul class="flex gap-2 text-gray-400">
+              <li>Austin, TX</li>
+              <li>Full-time</li>
+              <li>$110,000 - $150,000</li>
+            </ul>
+          </div>
+             <button class="bg-gray-200 px-2 py-1 font-normal text-sm text-blue-900">NOT APPLIED</button>
+             <p class="notes text-gray-400">Create beautiful and functional user interfaces for our suite of products. Strong design skills and frontend development expertise required.</p> 
+             <div class="flex gap-3">
+              <button class="interview-btn text-green-400 border px-2 py-1 rounded-sm">Interview</button>
+              <button class="rejected-btn text-red-500 border px-2 py-1 rounded-sm">Rejected</button>
+             </div>
+
+        </div>
+        <div>
+          <button class="delete-btn">Delete</button>
+        </div>
+      </div>
+
+      <div class="card flex justify-between p-6 shadow-sm rounded-2xl">
+        <div class="space-y-5">
+
+          <div>
+            <p class="megacrop text-1xl font-semibold text-blue-950">MegaCorp Solutions</p>
+            <p class="javaDeveloper font-normal text-gray-400">JavaScript Developer</p>
+          </div>
+
+          <div>
+            <ul class="flex gap-2 text-gray-400">
+              <li>New York, NY</li>
+              <li>Full-time</li>
+              <li> $130,000 - $170,00</li>
+            </ul>
+          </div>
+             <button class="bg-gray-200 px-2 py-1 font-normal text-sm text-blue-900">NOT APPLIED</button>
+             <p class="notes text-gray-400">Build enterprise applications with JavaScript and modern frameworks. We offer competitive compensation, health insurance, and professional development opportunities.</p>  
+             
+             <div class="flex gap-3">
+              <button class="interview-btn text-green-400 border px-2 py-1 rounded-sm">Interview</button>
+              <button class="rejected-btn text-red-500 border px-2 py-1 rounded-sm">Rejected</button>
+             </div>
+
+        </div>
+        <div>
+          <button class="delete-btn">Delete</button>
+        </div>
+      </div>
+
+      <div class="card flex justify-between p-6 shadow-sm rounded-2xl">
+        <div class="space-y-5">
+
+          <div>
+            <p class="startup text-1xl font-semibold text-blue-950">StartupXYZ</p>
+            <p class="fullstack font-normal text-gray-400">Full Stack Engineer</p>
+          </div>
+
+          <div>
+            <ul class="flex gap-2 text-gray-400">
+              <li>Remote</li>
+              <li>Full-time</li>
+              <li>$120,000 - $160,000</li>
+            </ul>
+          </div>
+             <button class="bg-gray-200 px-2 py-1 font-normal text-sm text-blue-900">NOT APPLIED</button>
+             <p class="notes text-gray-400">Join our fast-growing startup and work on our core platform. Experience with Node.js and React required. Great benefits and equity package included.</p>   
+             <div class="flex gap-3">
+              <button class="interview-btn text-green-400 border px-2 py-1 rounded-sm">Interview</button>
+              <button class="rejected-btn text-red-500 border px-2 py-1 rounded-sm">Rejected</button>
+             </div>
+
+        </div>
+        <div>
+          <button class="delete-btn">Delete</button>
+        </div>
+      </div>
+
+      <div class="card flex justify-between p-6 shadow-sm rounded-2xl">
+        <div class="space-y-5">
+
+          <div>
+            <p class="techcorp text-1xl font-semibold text-blue-950">TechCorp Industries</p>
+            <p class="seniorDeveloper font-normal text-gray-400">Senior Frontend Developer</p>
+          </div>
+
+          <div>
+            <ul class="flex gap-2 text-gray-400">
+              <li>San Francisco, CA</li>
+              <li>Full-time</li>
+              <li>$130,000 - $175,000</li>
+            </ul>
+          </div>
+             <button class="bg-gray-200 px-2 py-1 font-normal text-sm text-blue-900">NOT APPLIED</button>
+             <p class="notes text-gray-400">We are looking for an experienced Frontend Developer to build scalable web applications using React and TypeScript. You will work with a talented team on cutting-edge projects.</p>  
+             
+             <div class="flex gap-3">
+              <button class="interview-btn text-green-400 border px-2 py-1 rounded-sm">Interview</button>
+              <button class="rejected-btn text-red-500 border px-2 py-1 rounded-sm">Rejected</button>
+             </div>
+
+        </div>
+        <div>
+          <button class="delete-btn">Delete</button>
+        </div>
+      </div>
+
+     </section>
+     </main>
+
+     <script src="script.js"></script>
+  </body>
+</html>
